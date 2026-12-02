@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Famille Saichi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion grave : dossier de famille d'un village militaire, sobre et solennel
+   IDEA   un dossier des archives de Sunagakure : rouleau scellé, tampon du Tribunal, fiches signalétiques
+   PICTURE l'arbre de la famille posé sur des dunes, médaillons gravés, défunts et absente en pointillés
+   COLOUR sable ocre en grands aplats, encre brun henné, turquoise des bijoux du désert en accent ; nuit = désert sous la lune
+   TYPE   Shippori Mincho B1 (titres) + Zen Kaku Gothic New (texte)
+   LAYOUT bandeau-arbre plein écran en tête, puis bandes alternées ; fiches en deux colonnes, une seule sous 600px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4e6c6,#17110c);
+--sand:light-dark(#e6c88e,#2a1f15);
+--dune1:light-dark(#d9ad62,#3a2a1a);
+--dune2:light-dark(#c48c43,#4a3420);
+--dune3:light-dark(#a96d2c,#5c4026);
+--ink:light-dark(#2b160c,#f2e4c8);
+--soft:light-dark(#6b4a33,#c9b28f);
+--henna:light-dark(#7a2e14,#e08a5c);
+--turq:light-dark(#0d6f70,#4fc4c0);
+--card:light-dark(#fbf3e0,#21180f);
+--line:light-dark(#c9a874,#4d3a27);
+--seal:light-dark(#9b2a17,#c4472c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",Georgia,serif;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:clamp(22px,2.6vw,28px)}
+h4{font-size:19px;margin-bottom:6px}
+p{margin:0 0 .9em}
+a{color:var(--turq)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.sand{background:var(--sand)}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px max(5vw,16px)}
+nav.top b{font-family:"Shippori Mincho B1",serif;font-size:19px;margin-right:auto;display:flex;gap:8px;align-items:center}
+nav.top a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 2px;border-bottom:2px solid transparent}
+nav.top a:hover,nav.top a:focus-visible{border-color:var(--henna);outline:none}
+/* tête */
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--bg),var(--sand))}
+.hero svg.dunes{position:absolute;inset:auto 0 0 0;width:100%;height:62%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(46px,7.5vw,92px);line-height:.98}
+.hero h1 small{display:block;font-size:.34em;color:var(--soft);font-weight:600;margin-bottom:10px;letter-spacing:0}
+.hero .lead{font-size:18px;max-width:34em;margin-top:18px}
+.motto{margin-top:20px;font-family:"Shippori Mincho B1",serif;font-size:21px;color:var(--henna)}
+.motto span{display:block;font-family:"Zen Kaku Gothic New";font-size:14px;color:var(--soft)}
+/* arbre */
+.tree{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:6px;padding:22px 14px 18px;box-shadow:0 18px 0 -10px color-mix(in srgb,var(--dune3) 40%,transparent)}
+.gen{display:flex;justify-content:center;gap:clamp(8px,2.4vw,26px);position:relative}
+.gen+.gen{margin-top:34px}
+.gen+.gen::before{content:"";position:absolute;top:-20px;left:18%;right:18%;border-top:2px solid var(--line)}
+.gen.g3::before{left:12%;right:62%}
+.node{display:flex;flex-direction:column;align-items:center;text-align:center;width:clamp(86px,22%,150px);position:relative;text-decoration:none;color:var(--ink)}
+.gen+.gen .node::before{content:"";position:absolute;top:-20px;height:20px;border-left:2px solid var(--line)}
+.med{width:clamp(56px,8vw,84px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:"Shippori Mincho B1",serif;font-size:clamp(24px,3.4vw,36px);color:#fbf3e0;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--henna) 70%,#fff) ,var(--henna) 62%);border:3px solid var(--card);outline:2px solid var(--henna);transition:transform .25s}
+a.node:hover .med,a.node:focus-visible .med{transform:translateY(-4px)}
+a.node:focus-visible{outline:none}
+.node.dead .med,.node.away .med{background:transparent;color:var(--soft);outline:2px dashed var(--soft);border-color:transparent}
+.node.adopt .med{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--turq) 65%,#fff),var(--turq) 62%);outline-color:var(--turq)}
+.node strong{font-family:"Shippori Mincho B1",serif;font-size:clamp(15px,1.8vw,18px);margin-top:7px;line-height:1.15}
+.node em{font-style:normal;font-size:13px;color:var(--soft);line-height:1.3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:18px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+/* clan */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 22px}
+.panel p:last-child{margin:0}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0}
+.kv dt{color:var(--soft);font-size:14px;padding-top:2px}
+.kv dd{margin:0}
+.oath{border:2px solid var(--henna);border-radius:4px;padding:22px 24px;position:relative;background:var(--card)}
+.oath p{font-family:"Shippori Mincho B1",serif;font-size:19px;line-height:1.5}
+.stamp{position:absolute;right:16px;top:-22px;width:64px;height:64px;border-radius:50%;border:3px double var(--seal);color:var(--seal);display:grid;place-items:center;font-family:"Shippori Mincho B1",serif;font-size:26px;transform:rotate(-12deg);background:var(--card)}
+/* chronologie */
+.chrono{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.chrono li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:9px 0 9px 18px;position:relative}
+.chrono li::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--henna)}
+.chrono li.k::before{background:var(--henna)}
+.chrono b{font-family:"Shippori Mincho B1",serif;white-space:nowrap;color:var(--henna)}
+/* fiches membres */
+.member{border-top:1px solid var(--line)}
+.mhead{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,340px);gap:clamp(16px,3vw,36px);align-items:start;margin-bottom:28px}
+.mhead .med{width:clamp(72px,10vw,112px);font-size:clamp(34px,5vw,52px)}
+.mhead h2 small{display:block;font-family:"Zen Kaku Gothic New";font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0;margin-top:8px}
+.quote{font-family:"Shippori Mincho B1",serif;font-size:19px;color:var(--henna);margin-top:12px}
+.id{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15px}
+.mbody{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,52px)}
+.traits{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px;padding:0;list-style:none}
+.traits li{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;background:var(--card)}
+.traits li.flaw{border-style:dashed;color:var(--soft)}
+.obj{list-style:none;margin:0;padding:0}
+.obj li{padding:12px 0;border-bottom:1px solid var(--line)}
+.obj li:last-child{border:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--turq);margin-right:6px;white-space:nowrap}
+.side h4{margin-top:22px}
+.side h4:first-child{margin-top:0}
+/* secrets */
+.dark{background:light-dark(#2b160c,#0e0906);color:#f2e4c8}
+.dark h2,.dark h3,.dark h4{color:#f6e9cf}
+.dark .panel{background:#3a2114;border-color:#5e3a24;color:#f2e4c8}
+.dark .soft{color:#d3b893}
+.dark .tag{color:#7fd6d2}
+.seal-note{display:flex;gap:16px;align-items:center;border:1px dashed #a07650;border-radius:6px;padding:12px 16px;margin:18px 0 30px;font-size:15px;color:#e6cfa8}
+.seal-note .stamp{position:static;transform:rotate(-8deg);flex:none;background:transparent;border-color:#e0644a;color:#e0644a;width:54px;height:54px;font-size:22px}
+.secrets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.secret h3{font-size:22px;margin-bottom:4px}
+.secret .who{font-size:14px;color:#d3b893;margin-bottom:10px}
+.knows{font-size:14px;border-top:1px solid #5e3a24;padding-top:10px;margin-top:12px;color:#e6cfa8}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #5e3a24}
+th{font-family:"Shippori Mincho B1",serif;font-size:16px;color:#f6e9cf}
+td:first-child{white-space:nowrap;font-weight:700}
+.hooks{counter-reset:h;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.hooks li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.notes li{margin-bottom:6px}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.mhead{grid-template-columns:auto minmax(0,1fr)}.mhead .id{grid-column:1/-1}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cols,.mbody,.secrets,.hooks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav.top b{width:100%}.chrono li{grid-template-columns:4.4em minmax(0,1fr)}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{padding-top:6px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #5e3a24}.stack td{display:block;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:#d3b893;font-weight:400}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.med{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <b><span aria-hidden="true">砂一</span> Famille Saichi</b>
+  <a href="#clan">Le clan</a>
+  <a href="#membres">Les membres</a>
+  <a href="#secrets">Secrets et objectifs</a>
+  <a href="#notes">Notes</a>
+</div></nav>
+
+<header class="hero">
+  <svg class="dunes" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="960" cy="110" r="58" fill="var(--dune1)" opacity=".55"/>
+    <path d="M0 210 C180 150 330 170 480 205 S800 150 1000 175 S1150 200 1200 190 V400 H0Z" fill="var(--dune1)"/>
+    <path d="M0 270 C160 230 300 250 430 280 S760 225 920 255 S1120 280 1200 262 V400 H0Z" fill="var(--dune2)"/>
+    <path d="M430 280 S760 225 920 255 C820 262 700 280 600 300Z" fill="var(--dune3)" opacity=".35"/>
+    <path d="M0 330 C200 300 380 318 560 340 S900 300 1200 322 V400 H0Z" fill="var(--dune3)"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1><small>Famille mineure de Sunagakure</small>Les Saichi</h1>
+      <p class="lead">Une famille sans clan, sans don de sang et sans terres, qui a choisi de se lier par un serment plutôt que par une lignée. Un juge, un policier, un forgeron et un enfant qui porte un faux nom.</p>
+      <p class="motto">« Un seul grain ne fait pas le désert. Mais sans lui, le désert n'est pas entier. »<span>Devise de la famille, gravée au-dessus de la porte de la maison du quartier Haut</span></p>
+    </div>
+    <div class="tree" aria-label="Arbre de la famille Saichi">
+      <div class="gen">
+        <div class="node dead"><div class="med">龍</div><strong>Ryūga Saichi</strong><em>Renseignements<br>† an 74</em></div>
+        <div class="node dead"><div class="med">恵</div><strong>Emi Saichi</strong><em>Médecin<br>† an 74</em></div>
+      </div>
+      <div class="gen">
+        <a class="node" href="#maka"><div class="med">真</div><strong>Maka</strong><em>43 ans<br>Chef juge militaire</em></a>
+        <a class="node adopt" href="#harima"><div class="med">播</div><strong>Harima</strong><em>36 ans · adopté<br>Keikaishin</em></a>
+        <a class="node" href="#kazan"><div class="med">鍛</div><strong>Kazan</strong><em>20 ans<br>Second de la Forge</em></a>
+      </div>
+      <div class="gen g3">
+        <a class="node" href="#tenko"><div class="med">天</div><strong>Tenko</strong><em>12 ans<br>Académie (« Kuroï »)</em></a>
+        <div class="node away"><div class="med">？</div><strong>Naori</strong><em>Mère de Tenko<br>exilée, an 77</em></div>
+        <div class="node" style="visibility:hidden" aria-hidden="true"><div class="med"></div></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--henna)"></i>sang Saichi</span><span><i style="background:var(--turq)"></i>entré par adoption</span><span><i style="border:2px dashed var(--soft)"></i>défunt ou absent</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= LE CLAN ================= -->
+<section id="clan" class="band">
+<div class="wrap">
+  <div class="cols">
+    <div>
+      <h2>Une famille de sans-clans devenue un clan par le serment</h2>
+      <p style="margin-top:18px">À Suna, les grandes familles se reconnaissent à leur don : le sable des Sabaku, la garde des Hōki, la stratégie des Shirogane. Les Saichi n'ont rien de tout cela. Ils descendent de shinobi ordinaires qui ont servi le village sans jamais s'y distinguer, jusqu'à la génération de Ryūga et d'Emi : un agent des renseignements et une médecin, toujours absents, toujours en service.</p>
+      <p>Leurs trois fils ont grandi dans la Suna de l'après-guerre, celle du Kazekage Nagumo, le héros sans clan. Ils y ont vu la preuve qu'un nom ordinaire pouvait monter jusqu'au sommet par le seul mérite. Aujourd'hui, en l'an 88, chacun tient une pièce de l'ordre du village : Maka la justice, Harima la police, Kazan la Forge. Le plus jeune, Tenko, apprend à l'Académie sous un nom d'emprunt.</p>
+      <p>Harima n'est pas né Saichi. Recueilli enfant pendant la guerre, il a pris le nom de la famille qui l'a sauvé. C'est lui qui a donné aux Saichi leur doctrine : <strong>le sang ne fait pas un Saichi, le serment oui.</strong></p>
+    </div>
+    <div>
+      <div class="panel">
+        <dl class="kv">
+          <dt>Nom</dt><dd>Saichi, 砂一, « un seul sable »</dd>
+          <dt>Statut</dt><dd>Famille mineure, non officielle. Vise sa reconnaissance au registre des familles de Suna.</dd>
+          <dt>Village</dt><dd>Sunagakure no Sato, Pays du Vent</dd>
+          <dt>Chef de famille</dt><dd>Maka Saichi, l'aîné</dd>
+          <dt>Don héréditaire</dt><dd>Aucun. Les Saichi le revendiquent : ils représentent les sans-clans du village.</dd>
+          <dt>Savoirs</dt><dd>Droit martial, fuinjutsu de scellement et de restriction, méthodes de la Keikaishin, forge et métallurgie du désert.</dd>
+          <dt>Emblème</dt><dd>Un grain de sable taillé en losange, au centre d'un cercle de vent. Kazan l'a forgé en broches de bronze, une par membre ayant prêté serment.</dd>
+          <dt>Demeure</dt><dd>Une maison de terre crue du quartier Haut, près du Tribunal des Sables. Une cour intérieure, un puits à sec que personne n'a jamais rebouché, l'atelier de Kazan au fond.</dd>
+          <dt>Allégeance</dt><dd>Le Kazekage, avant tout et avant eux-mêmes.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols" style="margin-top:clamp(32px,5vw,60px)">
+    <div>
+      <h3>Le Serment des Saichi</h3>
+      <p style="margin:12px 0 22px">Prononcé dans la cour de la maison, à la lumière d'une seule lampe, par chaque membre en âge de servir. Tenko le prononcera à sa sortie de l'Académie, le jour où il reprendra son vrai nom. Les orphelins recueillis par Harima pourront un jour le prêter, et devenir Saichi à leur tour.</p>
+      <div class="oath">
+        <div class="stamp" aria-hidden="true">誓</div>
+        <p>« Je suis un grain du désert. Je sers le Kazekage, qui est le vent de Suna.<br>Mon nom ne m'élève pas : seuls mes actes le font.<br>Je ne trahirai ni le village, ni celui qui le guide, ni ceux qui portent ce nom.<br>Et si l'un d'eux trahit, je ne le couvrirai pas. »</p>
+      </div>
+    </div>
+    <div>
+      <h3>Traditions de la maison</h3>
+      <ul class="obj" style="margin-top:12px">
+        <li><span class="tag">La table du septième jour</span>Un repas par semaine où toute la famille doit être présente. Instituée par Maka à la mort des parents. Kazan arrive en retard presque à chaque fois, les mains encore noires de suie.</li>
+        <li><span class="tag">Le puits sec</span>Ryūga et Emi y jetaient un caillou avant chaque mission. Les fils ont gardé l'habitude. On dit que le fond est couvert de cailloux de toutes les générations.</li>
+        <li><span class="tag">Le registre des actes</span>Un cahier tenu par Maka où chaque Saichi inscrit ce qu'il a accompli pour le village. Jamais ce qu'il a obtenu : seulement ce qu'il a donné.</li>
+        <li><span class="tag">Les broches de serment</span>Forgées par Kazan, portées à l'intérieur du col, jamais en évidence. Un Saichi ne se sert pas de son nom.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band sand">
+<div class="wrap cols">
+  <div>
+    <h2>Chronologie</h2>
+    <p style="margin-top:14px">Les dates suivent le calendrier du village. Les années marquées d'un point plein ont changé le destin de la famille.</p>
+    <p class="soft" style="font-size:14px;color:var(--soft)">Les événements du village (guerre, an 64, an 65, an 67) viennent de l'histoire officielle de Suna. Le reste est propre à la famille.</p>
+  </div>
+  <ol class="chrono">
+    <li><b>an 45</b><span>Naissance de Maka, premier fils de Ryūga et d'Emi Saichi.</span></li>
+    <li><b>an 5x</b><span>À l'Académie, Maka croise un aîné sans clan qui se fait respecter de tous : le futur Kazekage Nagumo. Il décide de le servir un jour.</span></li>
+    <li class="k"><b>an 62</b><span>La guerre gagne le Pays du Vent. Un garçon de dix ans, seul survivant d'un village frontalier massacré, s'effondre aux portes de Suna. Emi le soigne, les Saichi le gardent : c'est Harima. La même année, Maka, 17 ans, est mobilisé en seconde ligne pour qu'on ne mobilise pas son petit frère.</span></li>
+    <li><b>an 64</b><span>Sacrifice de Yoaiko Hōki, mort du Troisième Hokage. Fin des grandes batailles.</span></li>
+    <li><b>an 65</b><span>Nagumo devient Kazekage. Pour Maka et Harima, c'est la victoire des sans-clans.</span></li>
+    <li><b>an 67</b><span>Centralisation du pouvoir, rationnement, cantines publiques.</span></li>
+    <li><b>an 68</b><span>Naissance de Kazan, enfant tardif de l'après-guerre.</span></li>
+    <li><b>an 70</b><span>Harima entre à la Keikaishin. Le commandant Toro Tetsuka le prend sous son aile.</span></li>
+    <li class="k"><b>an 74</b><span>Ryūga et Emi ne reviennent pas d'une mission dans les terres frontalières. Maka, 29 ans, devient chef de famille et élève seul Kazan, 6 ans.</span></li>
+    <li><b>an 76</b><span>Naissance de Tenko, fils de Maka et de Naori.</span></li>
+    <li class="k"><b>an 77</b><span>Maka dénonce Naori, membre d'un cercle opposé au Kazekage. Elle est condamnée à l'exil définitif. Quelques mois plus tard, Maka devient à 32 ans le plus jeune Chef juge militaire de l'histoire du village.</span></li>
+    <li><b>an 82</b><span>Tenko entre à l'Académie, inscrit sous le nom de Tenko Kuroï.</span></li>
+    <li><b>an 84</b><span>Kazan entre comme apprenti à la Forge.</span></li>
+    <li class="k"><b>an 88</b><span>Kazan, 20 ans, est nommé second de la Forge. La famille prête pour la première fois le Serment des Saichi et se déclare famille mineure.</span></li>
+  </ol>
+</div>
+</section>
+
+<!-- ================= MEMBRES ================= -->
+<section id="membres" class="band">
+<div class="wrap">
+  <h2>Les membres</h2>
+  <p style="margin-top:14px;max-width:46em">Trois adultes, un enfant. Chacun sert Suna à sa manière, et c'est justement là que la famille se fissure : la loi, l'ordre, le travail et le devoir ne disent pas toujours la même chose.</p>
+</div>
+</section>
+
+<!-- MAKA -->
+<article id="maka" class="band member">
+<div class="wrap">
+  <div class="mhead">
+    <div class="med" aria-hidden="true">真</div>
+    <div>
+      <h2>Maka Saichi<small>« La voie du sable » · l'aîné, chef de famille</small></h2>
+      <p class="quote">« On ne juge pas le vent. On juge ceux qui refusent de se plier à lui. »</p>
+    </div>
+    <dl class="kv id">
+      <dt>Âge</dt><dd>43 ans</dd>
+      <dt>Poste</dt><dd>Chef juge militaire du Tribunal des Sables</dd>
+      <dt>Arts</dt><dd>Fuinjutsu de scellement et de restriction</dd>
+      <dt>Combat</dt><dd>Médiocre, et il le sait</dd>
+      <dt>Joueur</dt><dd>Natsucb</dd>
+    </dl>
+  </div>
+  <div class="mbody">
+    <div>
+      <h3>Background</h3>
+      <p>Maka naît quelques années avant la Troisième Grande Guerre, sous le règne de Shigoro Sabaku, dans un village qui ne jure que par ses clans. À l'Académie, il n'est ni bon ni mauvais, et personne ne le remarque. Jusqu'au jour où il croise un élève plus âgé, sans clan lui aussi, qui sait se faire écouter de tous : Nagumo. Maka voit déjà en lui un futur Kazekage et se jure de lui être utile.</p>
+      <p>Trop faible pour la police, il se tourne vers la loi et passe sa jeunesse dans les textes, les transcriptions de procès et les archives législatives. Ses parents sont presque toujours en mission : c'est lui qui s'occupe de la maison.</p>
+      <p>En l'an 62, ses parents ramènent un enfant rescapé de la frontière, Harima. Maka, 17 ans, en devient le grand frère et presque le tuteur. Quand le haut commandement lui pose l'ultimatum (le front ou l'enrôlement du petit), il part en seconde ligne. Il survit sans s'illustrer, mais revient avec une certitude : Nagumo est un vrai chef.</p>
+      <p>Après la mort de leurs parents en l'an 74, Maka élève seul Kazan, encore enfant. Il entre au Tribunal comme défenseur, devient vite accusateur, puis, en l'an 77, Chef juge militaire par décision du Kazekage en personne. Le plus beau jour de sa vie : il a réussi sans nom et sans clan, comme son maître.</p>
+      <p>Il réécrit alors l'ensemble des lois martiales autour de la personne du Kazekage, et fonde la procédure du Tribunal : jugement du sable à huis clos, jugement de Sunagakure en public, et aucun appel possible, sauf la grâce du Kazekage.</p>
+      <p>Peu avant sa nomination, il a dénoncé la mère de son fils, Naori, membre d'un cercle hostile au Kazekage. Il élève Tenko seul, avec une dureté qu'il croit juste.</p>
+      <h3 style="margin-top:28px">Caractère</h3>
+      <ul class="traits"><li>Droit jusqu'à l'os</li><li>Dévoué au Kazekage</li><li>Loyal envers les gens droits</li><li>Exigeant</li><li class="flaw">Aucun second degré</li><li class="flaw">Incapable de s'adoucir</li><li class="flaw">Peut être dupé au nom du Kazekage</li></ul>
+      <p>Maka pourrait condamner un ami ou un frère si le bien du Kazekage l'exige, et il le sait. Il ne s'énerve que lorsqu'on parle mal du Kazekage. Il ne prend presque rien au second degré, ce qui crée des situations gênantes qu'il est le seul à ne pas remarquer. L'argent ne l'achète pas. Mais quelqu'un d'habile, qui ferait passer sa propre volonté pour celle du Kazekage, pourrait le mener où il veut.</p>
+    </div>
+    <div class="side">
+      <h4>Liens</h4>
+      <p><strong>Harima</strong> : le frère qu'il a élevé. Confiance totale, et surveillance mutuelle : chacun veille à ce que l'autre ne dépasse pas son pouvoir. Ils préparent ensemble le camp de correction.</p>
+      <p><strong>Kazan</strong> : le petit frère qu'il a élevé comme un fils. Il ne comprend pas toujours ses questions, mais respecte son travail.</p>
+      <p><strong>Tenko</strong> : la vitrine du Chef juge, donc irréprochable. Toujours cordial, jamais tendre. Il veut en faire le représentant des sans-clans.</p>
+      <p><strong>Le Kazekage</strong> : adoration sincère. Ils parlent souvent de lois et de la manière de mettre en valeur la figure du Kazekage dans le village.</p>
+      <h4>Objectifs</h4>
+      <ul class="obj">
+        <li><span class="tag">Court terme</span>Recruter vite la section : greffier, défenseurs et accusateurs du sable, puis un ou deux juges. Entretien oral, puis plaidoyer en un contre un sur des affaires factices.</li>
+        <li><span class="tag">Court terme</span>Ouvrir le camp de correction avec Harima : une journée par semaine d'entraînements et de punitions pour les condamnés, du RP plutôt que de la prison.</li>
+        <li><span class="tag">Moyen terme</span>Contrôles judiciaires surprises dans toutes les institutions : traquer les traîtres et les manquements aux lois martiales.</li>
+        <li><span class="tag">Moyen terme</span>Développer son fuinjutsu de restriction, pour les scellements de prisonniers et de preuves.</li>
+        <li><span class="tag">Long terme</span>Siéger au Conseil du Vent, et trouver un successeur digne de la voie du sable.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</article>
+
+<!-- HARIMA -->
+<article id="harima" class="band member sand">
+<div class="wrap">
+  <div class="mhead">
+    <div class="med" aria-hidden="true" style="background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--turq) 65%,#fff),var(--turq) 62%);outline-color:var(--turq)">播</div>
+    <div>
+      <h2>Harima Saichi<small>né Harima Arashi · le frère adopté</small></h2>
+      <p class="quote">« Pour que le village reste dans la lumière, quelqu'un doit accepter de se salir les mains dans l'ombre. »</p>
+    </div>
+    <dl class="kv id">
+      <dt>Âge</dt><dd>36 ans</dd>
+      <dt>Poste</dt><dd>Keikaishin (police du village), disciple et successeur pressenti du commandant Toro Tetsuka</dd>
+      <dt>Arts</dt><dd>Combat martial de la Keikaishin, genjutsu d'interrogatoire (en apprentissage)</dd>
+      <dt>Origine</dt><dd>Village frontalier du Pays du Vent, détruit pendant la guerre</dd>
+    </dl>
+  </div>
+  <div class="mbody">
+    <div>
+      <h3>Background</h3>
+      <p>Harima Arashi naît dans un petit village oublié aux frontières du Pays du Vent. Pendant la guerre, aucune force ne le protège : pillards et déserteurs y font la loi. Il voit les siens massacrés et comprend que Suna a abandonné sa région. De ce jour, il hait le désordre, l'anarchie et l'impunité.</p>
+      <p>À dix ans, il traverse seul le désert jusqu'à Suna, décidé à entrer à l'Académie puis à la police, pour que plus aucun citoyen ne soit abandonné. Il arrive à demi mort. Emi Saichi le soigne, Ryūga vérifie son histoire, et la famille le garde. Il prend leur nom, mais n'oublie jamais celui de son village.</p>
+      <p>Maka devient son grand frère. Plus tard, quand Kazan naît, c'est Harima qui ramène les armes à réparer à la maison et qui laisse le petit les regarder.</p>
+      <p>À la Keikaishin, le commandant Toro Tetsuka remarque sa rigueur hors du commun. Il en fait son disciple : discipline stricte, devoir absolu, et les secrets les plus sombres de la section, dont l'art de gouverner par une peur maîtrisée. Toro voit en lui son successeur naturel. Harima se voit comme son bras armé.</p>
+      <h3 style="margin-top:28px">Conviction et caractère</h3>
+      <ul class="traits"><li>Froid et stoïque</li><li>Loyauté absolue</li><li>Doux avec les enfants et les démunis</li><li>Implacable avec les criminels</li><li class="flaw">La fin justifie les moyens</li><li class="flaw">Manipulateur</li><li class="flaw">Intolérant à la faiblesse</li></ul>
+      <p>Pour Harima, la force sans règles ne produit que des ruines, et seul un ordre de fer garantit la survie d'un village. La liberté de chacun s'arrête là où commence la stabilité de Suna. La justice n'est pas une morale : c'est un devoir d'État, et tous les moyens sont bons pour éliminer une menace avant qu'elle ne frappe.</p>
+      <p>Cette carapace cache une vraie tendresse, presque paternelle, envers les enfants, les orphelins et les civils sans défense. Il a connu l'abandon et voit en eux l'avenir qu'il doit préserver. Un bouclier pour les faibles, une lame pour ceux qui menacent Suna.</p>
+    </div>
+    <div class="side">
+      <h4>Liens</h4>
+      <p><strong>Maka</strong> : le frère qui l'a élevé et qu'il respecte plus que quiconque. Mais Maka croit à la procédure, et Harima aux résultats.</p>
+      <p><strong>Toro Tetsuka</strong> : son père spirituel. Il applique ses préceptes avec une fidélité presque religieuse.</p>
+      <p><strong>Kazan</strong> : le petit frère qu'il a vu grandir. Il le trouve trop indépendant, trop curieux. Il le protège plus qu'il ne le dit.</p>
+      <p><strong>Tenko</strong> : le neveu en qui il reconnaît sa propre dureté. Il le forme, discrètement.</p>
+      <h4>Objectifs</h4>
+      <ul class="obj">
+        <li><span class="tag">Court terme</span>Trouver des disciples et en faire une équipe soudée autour de sa doctrine.</li>
+        <li><span class="tag">Court terme</span>Monter un réseau d'indicateurs clandestins, hors Keikaishin, invisibles de tous.</li>
+        <li><span class="tag">Court terme</span>Intervenir dans les classes pour raconter les exploits du Kazekage et ancrer la loyauté chez les enfants.</li>
+        <li><span class="tag">Moyen terme</span>Maîtriser le genjutsu comme outil d'interrogatoire, capable de briser les esprits les plus aguerris.</li>
+        <li><span class="tag">Moyen terme</span>Peser sur les récits du village : étouffer les échecs, glorifier la Keikaishin, semer le doute chez les villages rivaux.</li>
+        <li><span class="tag">Long terme</span>Succéder à Toro Tetsuka à la tête de la Keikaishin, comme seul héritier légitime.</li>
+        <li><span class="tag">Long terme</span>Fonder le Foyer Emi Saichi, un orphelinat où il sera le tuteur des enfants abandonnés.</li>
+        <li><span class="tag">Long terme</span>Faire des Saichi le bouclier de Suna : police, forces spéciales, garde du Kazekage.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</article>
+
+<!-- KAZAN -->
+<article id="kazan" class="band member">
+<div class="wrap">
+  <div class="mhead">
+    <div class="med" aria-hidden="true">鍛</div>
+    <div>
+      <h2>Kazan Saichi<small>le cadet · second de la Forge</small></h2>
+      <p class="quote">« Une création n'a de valeur que par ce qu'elle permet de faire. »</p>
+    </div>
+    <dl class="kv id">
+      <dt>Âge</dt><dd>20 ans</dd>
+      <dt>Rang</dt><dd>Chūnin-Kai</dd>
+      <dt>Poste</dt><dd>Second de la Forge</dd>
+      <dt>Arts</dt><dd>Forge, métallurgie du désert ; bukijutsu ou kenjutsu (en apprentissage)</dd>
+    </dl>
+  </div>
+  <div class="mbody">
+    <div>
+      <h3>Background</h3>
+      <p>Kazan naît en l'an 68, enfant tardif d'une famille qui a déjà tout donné à Suna. Chez les Saichi, les absences sont aussi habituelles que les présences. Il a deux grands frères : Maka, sérieux et passionné par le fonctionnement du village, et Harima, qui rapporte les armes à réparer et le laisse poser toutes les questions qu'il veut.</p>
+      <p>Enfant, il démonte tout. Quand une poignée casse, il veut savoir comment elle a été faite. Quand un outil disparaît, il cherche moins le coupable que la raison pour laquelle personne n'avait prévu qu'il casse. À l'Académie, il est frustrant : capable du meilleur quand il comprend l'intérêt d'un exercice, du pire quand il ne le voit pas. Il demande toujours « pourquoi ».</p>
+      <p>Il grandit pendant les conflits frontaliers de l'après-guerre. Il voit des visages disparaître, les médecins s'épuiser, les ateliers tourner jour et nuit, et comprend que Suna ne repose pas seulement sur ceux qui combattent. En l'an 74, ses parents ne reviennent pas. Il les attend, comme un enfant. Puis il comprend.</p>
+      <p>Maka devient sa présence constante, avec une manière de protéger qui passe par les règles. Kazan en cherche une autre : empêcher les problèmes d'exister. Il traîne autour des artisans, se trompe, recommence et revient le lendemain. Ce qui les surprend, c'est sa patience. Il apprend le métal, les températures, et surtout la loi du désert : tout ne peut pas être importé, alors on répare, on améliore, on transforme.</p>
+      <p>Il défend une idée simple : une lame magnifique qui casse au mauvais moment ne vaut rien. Alors il écoute ceux qui utilisent ses créations. Il imagine une Forge qui ne fabriquerait pas que des armes : protections, outils pour les récolteurs, pièces d'infrastructure, objets pour les civils. À vingt ans, il est nommé second de la Forge, plus avec prudence qu'avec fierté : pour lui, c'est le moment de commencer à transmettre.</p>
+      <h3 style="margin-top:28px">Caractère</h3>
+      <ul class="traits"><li>Pragmatique</li><li>Curieux</li><li>Observateur</li><li>Responsable</li><li>Affectueux par les actes</li><li class="flaw">Têtu</li><li class="flaw">Impatient</li><li class="flaw">Ne sait pas déléguer</li><li class="flaw">Absent pour les siens</li></ul>
+      <p>Kazan aime Suna à travers ses habitants, ses rues et ses morts, pas à travers une personne ou une institution. Il respecte la hiérarchie sans confondre le village avec ceux qui le dirigent, et peut signaler un problème quand une décision va contre la survie de Suna. Il accepte de se tromper, jamais de refaire la même erreur, et veut garder les échecs dans les archives de la Forge. Il se sait trop absent pour son neveu, culpabilise, puis retourne travailler : il n'a jamais appris à faire autrement.</p>
+    </div>
+    <div class="side">
+      <h4>Liens</h4>
+      <p><strong>Maka</strong> : le frère qui l'a élevé. Il l'admire sans vouloir devenir une autre version de lui.</p>
+      <p><strong>Harima</strong> : le frère des armes et des premières questions. Ils se disputent franchement, et se le pardonnent.</p>
+      <p><strong>Tenko</strong> : son neveu, huit ans de moins que lui, presque un petit frère. Il veut lui montrer qu'on peut honorer le nom autrement.</p>
+      <h4>Objectifs</h4>
+      <ul class="obj">
+        <li><span class="tag">Court terme</span>L'épreuve anonyme : un même problème pour artisans et apprentis, jugé sans connaître l'auteur ni son grade. Il y participera lui-même.</li>
+        <li><span class="tag">Court terme</span>Être enfin présent pour Tenko, en lui offrant autre chose que ce que la famille lui impose.</li>
+        <li><span class="tag">Court terme</span>Élargir ses savoirs : métallurgie, protections, mécanismes, ressources du désert, travaux de la section scientifique.</li>
+        <li><span class="tag">Moyen terme</span>Devenir maître du bukijutsu ou du kenjutsu : un forgeron doit savoir manier ce qu'il forge.</li>
+        <li><span class="tag">Moyen terme</span>Proposer la Chambre des Nécessités : une assemblée des sections productives qui établit les besoins du village, sans retirer le pouvoir de décision aux autorités.</li>
+        <li><span class="tag">Long terme</span>Le Tournoi des Cinq Savoirs (Forge, Science, Médecine, Botanique, Récolte), d'abord à Suna, puis avec Konoha.</li>
+        <li><span class="tag">Long terme</span>Faire vivre la tradition des lames nommées : rares, méritées, chacune avec son histoire.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</article>
+
+<!-- TENKO -->
+<article id="tenko" class="band member sand">
+<div class="wrap">
+  <div class="mhead">
+    <div class="med" aria-hidden="true">天</div>
+    <div>
+      <h2>Tenko Saichi<small>inscrit à l'Académie sous le nom de Tenko Kuroï · fils de Maka</small></h2>
+      <p class="quote">« Un jour, je dirai : j'ai réussi par moi-même. »</p>
+    </div>
+    <dl class="kv id">
+      <dt>Âge</dt><dd>12 ans</dd>
+      <dt>Rang</dt><dd>Élève de dernière année à l'Académie</dd>
+      <dt>Arts visés</dt><dd>Fuinjutsu (auprès d'autres senseis que son père)</dd>
+      <dt>Nom public</dt><dd>Kuroï : presque personne ne sait qui il est</dd>
+    </dl>
+  </div>
+  <div class="mbody">
+    <div>
+      <h3>Background</h3>
+      <p>Tenko naît en l'an 76, plus de dix ans après la guerre. Il ne connaît pas sa mère. Il grandit auprès de son père, qui refuse de l'élever dans le privilège : être le fils d'un homme important n'est pas un avantage, c'est une dette.</p>
+      <p>Quand il entre à l'Académie, Maka le fait inscrire sous le nom de Kuroï. Personne ne doit voir en lui « le fils du Chef juge militaire ». Il sera jugé sur ses seules capacités. Tenko connaît parfaitement la raison de ce nom, et l'accepte : il ne veut jamais pouvoir dire qu'il a réussi grâce à son père.</p>
+      <p>Il respecte énormément Maka et cherche sa reconnaissance. Mais Maka est si peu démonstratif que Tenko ne sait jamais vraiment ce qu'il pense de lui. Il l'aime, il sait qu'il peut compter sur lui, et pourtant il ne partage pas sa vision : pour Tenko, la loi est nécessaire mais pas absolue. C'est un outil au service du devoir. Il peut la contourner pour protéger le village ou réussir une mission, et en assumer les conséquences ensuite.</p>
+      <p>Comme son père et ses oncles, il voue une profonde admiration au Kazekage. Pour lui, Suna n'existe pas sans son Kazekage : le protéger, c'est protéger le village.</p>
+      <h3 style="margin-top:28px">Caractère</h3>
+      <ul class="traits"><li>Calme</li><li>Sociable</li><li>Déterminé</li><li>Pragmatique</li><li>Aide les autres naturellement</li><li class="flaw">Têtu</li><li class="flaw">Supporte mal l'échec</li><li class="flaw">Peut laisser un camarade derrière lui</li></ul>
+      <p>Pour Tenko, la mission passe avant tout. Une fois un objectif fixé, il fait le nécessaire, même s'il faut laisser derrière lui un camarade qui ne peut plus suivre. Cela le fait paraître froid, mais ce n'est pas de la cruauté : c'est le prix du devoir. En dehors des missions, il est sociable, aide ceux qui ont du mal et crée de vrais liens. Il met ses émotions de côté quand elles gênent ses décisions, ce qui inquiète son oncle Kazan.</p>
+    </div>
+    <div class="side">
+      <h4>Liens</h4>
+      <p><strong>Maka</strong> : le père qu'il veut rendre fier sans jamais lui devoir sa réussite. Leurs désaccords sur la loi grandiront avec lui.</p>
+      <p><strong>Harima</strong> : l'oncle qui lui ressemble le plus. Il lui apprend à observer sans être vu.</p>
+      <p><strong>Kazan</strong> : l'oncle absent, presque un grand frère. Le seul qui lui dise qu'il n'est pas obligé de suivre la voie de quelqu'un d'autre.</p>
+      <h4>Objectifs</h4>
+      <ul class="obj">
+        <li><span class="tag">Maintenant</span>Débusquer les jeunes dissidents : sous le nom de Kuroï, s'intégrer à des groupes hostiles au Kazekage pour les trahir le moment venu.</li>
+        <li><span class="tag">Plus tard</span>Apprendre le fuinjutsu auprès d'autres senseis, pour surprendre son père.</li>
+        <li><span class="tag">Plus tard</span>Rejoindre le bureau des missions et écrire des protocoles : pertes, replis, escortes, et le choix entre sauver un équipier ou poursuivre l'objectif.</li>
+        <li><span class="tag">Plus tard</span>Enseigner à l'Académie : simulations de missions, décisions sous pression, conditions réelles du terrain.</li>
+        <li><span class="tag">Long terme</span>Créer une section d'escorte du Kazekage et des hauts dignitaires, avec les plus loyaux.</li>
+        <li><span class="tag">Long terme</span>Faire des Saichi une famille reconnue de Suna, et transmettre l'héritage aux générations suivantes.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</article>
+
+<!-- ================= SECRETS ================= -->
+<section id="secrets" class="band dark">
+<div class="wrap">
+  <h2>Secrets et objectifs de la famille</h2>
+  <div class="seal-note"><div class="stamp" aria-hidden="true">秘</div><p style="margin:0">Partie réservée aux joueurs de la famille et au staff. Ce qui suit n'est connu ni du village, ni, pour certains points, des autres membres. Chaque secret indique qui le connaît.</p></div>
+
+  <h3>Les ambitions communes</h3>
+  <div class="three" style="margin:16px 0 40px">
+    <div class="panel"><h4>Être reconnus</h4><p class="soft">Entrer au registre des familles de Suna, non par le sang mais par les services rendus. Chacun tient une pièce de l'ordre : justice, police, Forge, et demain la garde du Kazekage.</p></div>
+    <div class="panel"><h4>Le bouclier de Suna</h4><p class="soft">Placer des Saichi partout où l'on protège le Kazekage : Keikaishin, forces spéciales, intendance, escorte. Que, dans trois générations, « Saichi » veuille dire « loyal ».</p></div>
+    <div class="panel"><h4>Grandir par le serment</h4><p class="soft">Le Foyer Emi Saichi recueillera des orphelins. Ceux qui prêteront le serment deviendront Saichi. La famille grandira plus vite qu'aucun clan de sang.</p></div>
+    <div class="panel"><h4>Le camp de correction</h4><p class="soft">Projet de Maka et Harima : la justice décide, la police exécute. Le premier outil commun des deux frères, et le premier lieu où leurs méthodes se heurteront.</p></div>
+    <div class="panel"><h4>Servir de toutes les manières</h4><p class="soft">La vision de Kazan : un nom associé aussi aux artisans, aux civils et aux savoirs, pas seulement à l'autorité. La Chambre des Nécessités et le Tournoi en sont les vitrines.</p></div>
+    <div class="panel"><h4>Tenir le désert de l'intérieur</h4><p class="soft">Ce que la famille ne dit jamais : justice, police et renseignement de rue réunis sous un seul toit forment un pouvoir que peu de clans ont jamais eu.</p></div>
+  </div>
+
+  <h3>Les secrets</h3>
+  <div class="secrets" style="margin-top:16px">
+    <div class="panel secret">
+      <h3>Le prix de la nomination</h3>
+      <p class="who">Concerne Maka et Tenko</p>
+      <p>Tenko croit que sa mère est morte. En vérité, Naori était membre du Puits Libre, un cercle né de la colère contre le rationnement de l'an 67. Maka l'a dénoncée lui-même. Elle a été condamnée à l'exil définitif et vit peut-être encore, hors du village, comme déserteuse. Quelques mois plus tard, Maka devenait Chef juge. Au Tribunal, certains murmurent que l'un a payé l'autre.</p>
+      <p class="knows">Le savent : Maka, Harima (qui a procédé à l'arrestation). Kazan avait 9 ans et ne se souvient que d'une dispute. Tenko l'ignore.</p>
+    </div>
+    <div class="panel secret">
+      <h3>Kuroï, l'indicateur</h3>
+      <p class="who">Concerne Tenko et Harima</p>
+      <p>Le nom d'emprunt choisi par Maka pour protéger son fils est devenu une couverture. Tenko a rejoint les jeunes sympathisants d'un groupe dissident et rapporte tout à Harima, qui l'a intégré à son réseau d'indicateurs. Ce groupe a des liens avec ce qu'il reste du Puits Libre : Tenko enquête, sans le savoir, sur le cercle de sa propre mère.</p>
+      <p class="knows">Le savent : Tenko, Harima. Maka n'en sait rien et n'approuverait jamais qu'on se serve d'un enfant. Kazan non plus.</p>
+    </div>
+    <div class="panel secret">
+      <h3>Les fausses preuves</h3>
+      <p class="who">Concerne Harima et Maka</p>
+      <p>Harima fabrique des preuves, des rapports et des documents pour faire condamner les opposants au Kazekage. Ces dossiers finissent devant le Tribunal des Sables, devant son propre frère. Maka, qui peut être dupé par quiconque parle au nom du Kazekage, a déjà prononcé au moins une condamnation sur une preuve inventée.</p>
+      <p class="knows">Le sait : Harima seul (et peut-être Toro Tetsuka). Si Maka l'apprend, il devra choisir entre son frère et sa loi, et son serment lui interdit de couvrir un Saichi.</p>
+    </div>
+    <div class="panel secret">
+      <h3>Le registre</h3>
+      <p class="who">Concerne Harima et toute la famille</p>
+      <p>Harima constitue avec la division d'enquête un registre des secrets des figures influentes du village, pour garder un levier sur chacune. Par principe, la famille y figure aussi : la dénonciation de Naori pour Maka, et les détournements de Kazan. Harima se dit que c'est pour les protéger.</p>
+      <p class="knows">Le sait : Harima seul.</p>
+    </div>
+    <div class="panel secret">
+      <h3>Le rapport de Ryūga</h3>
+      <p class="who">Concerne Harima, Maka et les parents défunts</p>
+      <p>En triant les papiers de son père, Maka a trouvé un rapport des renseignements de l'an 61 : des raids sur un village frontalier avaient été signalés, et le haut commandement avait décidé de ne pas envoyer de troupes. Le rapport porte la signature de Ryūga. C'était le village d'Harima. L'adoption n'était peut-être pas un hasard, mais une dette.</p>
+      <p class="knows">Le sait : Maka seul, qui l'a scellé par fuinjutsu dans le puits sec. Harima, qui sert ceux-là mêmes qui ont abandonné les siens, l'ignore.</p>
+    </div>
+    <div class="panel secret">
+      <h3>Le métal des cantines</h3>
+      <p class="who">Concerne Kazan</p>
+      <p>Kazan détourne les chutes de métal et les pièces de rebut de la Forge pour fabriquer des outils qu'il donne aux familles du quartier bas, hors des quotas du rationnement. Pour lui, c'est du bon sens. Selon les lois martiales réécrites par son frère, c'est un vol au détriment de l'armée. Sa Chambre des Nécessités est déjà, dans certains rapports de la Keikaishin, rangée parmi les idées « à surveiller ».</p>
+      <p class="knows">Le sait : Kazan et quelques apprentis. Harima le sait aussi et se tait, pour l'instant.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:44px">Ce qui oppose les membres</h3>
+  <div class="scroll" style="margin-top:14px">
+    <table class="stack">
+      <thead><tr><th>Entre</th><th>Ce qu'ils partagent</th><th>Ce qui les déchire</th></tr></thead>
+      <tbody>
+        <tr><td>Maka et Harima</td><td>L'adoration du Kazekage, l'ordre, le camp de correction</td><td>La loi d'abord, ou le résultat d'abord. Les fausses preuves.</td></tr>
+        <tr><td>Maka et Tenko</td><td>Le refus du privilège, la réussite par le mérite</td><td>Pour l'un la loi est absolue, pour l'autre c'est un outil. La vérité sur Naori.</td></tr>
+        <tr><td>Maka et Kazan</td><td>Le sens du devoir, le souvenir des parents</td><td>Fidélité à une personne ou au peuple. Les détournements de métal.</td></tr>
+        <tr><td>Harima et Kazan</td><td>L'amour des petites gens</td><td>La Chambre des Nécessités, que Harima voit comme une porte ouverte à la dissidence.</td></tr>
+        <tr><td>Harima et Tenko</td><td>Le goût de l'ombre et de l'efficacité</td><td>Harima se sert d'un enfant de 12 ans. Jusqu'où ira-t-il ?</td></tr>
+        <tr><td>Kazan et Tenko</td><td>Le besoin de trouver sa propre voie</td><td>L'absence de Kazan, et sa peur de voir Tenko devenir aussi froid que ses frères.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<section class="band sand">
+<div class="wrap">
+  <h2>Pistes de scènes pour le staff</h2>
+  <ul class="hooks" style="margin-top:20px">
+    <li><h4>Le procès de Kuroï</h4><p style="margin:0">Le groupe infiltré par Tenko est démantelé. Un jeune membre arrêté désigne « Kuroï » comme l'un des meneurs. L'affaire arrive au Tribunal, devant Maka. Harima doit-il révéler que Kuroï est son indicateur, et donc avouer qu'il se sert de son neveu ?</p></li>
+    <li><h4>Le retour de Naori</h4><p style="margin:0">Une femme est arrêtée à la frontière avec une lettre adressée à « Tenko Saichi ». Qui l'a envoyée, et qui l'interceptera en premier ?</p></li>
+    <li><h4>La première Chambre</h4><p style="margin:0">Kazan réunit les sections pour la première fois. Harima y envoie un indicateur. Maka doit dire si la Chambre est légale au regard des lois martiales. Trois frères, trois réponses.</p></li>
+    <li><h4>Le caillou du puits</h4><p style="margin:0">Pendant la table du septième jour, une tempête fait s'effondrer le puits sec. En dégageant les décombres, Kazan trouve un rouleau scellé au nom de Ryūga. Il ne sait pas ouvrir un sceau. Tenko, si.</p></li>
+  </ul>
+</div>
+</section>
+
+<section id="notes" class="band">
+<div class="wrap cols">
+  <div>
+    <h2>Notes d'harmonisation</h2>
+    <p style="margin-top:14px">Ce qui a été modifié dans les candidatures pour que les quatre personnages forment une seule famille. Leurs objectifs et leurs caractères sont gardés intacts.</p>
+  </div>
+  <ul class="notes">
+    <li>Le nom de famille devient <strong>Saichi</strong> pour tous (au lieu de Kuroichi, Saishi ou Arashi).</li>
+    <li><strong>Harima</strong> devient le frère adopté : c'est lui le « frère cadet » de la candidature de Maka (qui entre à la police et prépare le camp de correction avec lui) et l'un des « grands frères » de Kazan. Il reste « Arashi » de naissance, et la mort de son village est gardée.</li>
+    <li>Ce n'est pas Harima le chef de la police, mais le successeur pressenti de Toro Tetsuka, comme dans sa propre candidature.</li>
+    <li><strong>Âges</strong> recalés sur l'histoire de Suna (an 88) : Maka 43 ans (au lieu de 40), Harima 36, Kazan 20, Tenko 12. Kazan devient un enfant d'après-guerre : les « conflits » de son enfance sont les combats frontaliers des années 70, où meurent les parents (an 74).</li>
+    <li>Le futur Kazekage camarade de Maka est <strong>Nagumo</strong>, présenté comme un aîné de quelques années à l'Académie.</li>
+    <li>Le nom d'emprunt de Tenko, <strong>Kuroï</strong>, est gardé tel quel.</li>
+    <li>La référence à Danzo dans la candidature d'Harima est retirée (personnage d'un autre univers).</li>
+    <li>Ajouts libres, à valider avec les joueurs : les parents Ryūga et Emi, Naori et le Puits Libre, le serment, l'emblème, les traditions, le rapport de Ryūga, les détournements de Kazan, le Foyer Emi Saichi.</li>
+  </ul>
+</div>
+</section>
+
+<footer><div class="wrap">Dossier de la famille Saichi, Sunagakure, an 88. Rédigé d'après les candidatures acceptées de Maka, Harima, Kazan et Tenko.</div></footer>
+
+</body>
+</html>
